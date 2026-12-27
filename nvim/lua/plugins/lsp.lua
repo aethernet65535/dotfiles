@@ -21,9 +21,24 @@ return {
                         "--header-insertion=never",
                     },
                 },
-                ["kotlin-language-server"] = {},
+                ["kotlin_language_server"] = {},
                 pyright = {},
             },
         },
+    },
+
+    {
+        "neovim/nvim-lspconfig",
+        opts = function(_, opts)
+            local keys = opts.servers["*"] and opts.servers["*"].keys
+            if keys then
+                for i = #keys, 1, -1 do
+                    if keys[i][1] == "<leader>sS" then
+                        table.remove(keys, i)
+                    end
+                end
+            end
+            return opts
+        end,
     },
 }
